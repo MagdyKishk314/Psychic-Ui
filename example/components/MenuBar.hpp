@@ -7,6 +7,5 @@ namespace psychicui {
     public:
         MenuBar();
     protected:
-        void styleUpdated() override;
     };
 }
