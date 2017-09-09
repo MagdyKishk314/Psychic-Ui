@@ -8,7 +8,6 @@ namespace psychicui {
     Button::Button(const std::string &label, ClickCallback onClickCallback) :
         Component() {
         setTag("Button");
-        setCursor(Cursor::Hand);
 
         _mouseChildren = false; // !important
 
@@ -67,7 +66,7 @@ namespace psychicui {
     }
 
     const bool Button::active() const {
-        return Div::active() || _selected;
+        return Component::active() || _selected;
     };
 
     void Button::skinChanged() {
