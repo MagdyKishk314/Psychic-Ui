@@ -6,7 +6,9 @@ namespace psychic_ui {
     class DefaultTextInputSkin : public TextInputSkin {
     public:
         DefaultTextInputSkin();
-    protected:
+    private:
+        void addedToComponent() override;
+        void removedFromComponent() override;
         void draw(SkCanvas *canvas) override;
     };
 }
