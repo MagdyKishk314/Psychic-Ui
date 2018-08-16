@@ -1,22 +1,13 @@
 #include <iostream>
 #include "demo.hpp"
 #include "example/demo/DemoWindow.hpp"
-
-#ifdef USE_GLFW
-#include <psychic-ui/applications/GLFWApplication.hpp>
-using AppImpl = GLFWApplication;
-#endif
-
-#ifdef USE_SDL2
-#include <psychic-ui/applications/SDL2Application.hpp>
-using AppImpl = SDL2Application;
-#endif
+#include <psychic-ui/Application.hpp>
 
 using namespace psychic_ui;
 
 int main(int /* argc */, char ** /* argv */) {
     try {
-        auto app = std::make_unique<AppImpl>();
+        auto app = std::make_unique<Application>();
         app->init();
         app->open(std::make_shared<DemoWindow>());
         app->mainloop();
